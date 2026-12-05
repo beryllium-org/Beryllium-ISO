@@ -807,13 +807,8 @@ _make_bootmode_uefi-arm64.grub.esp() {
         --sbat=/usr/share/grub/sbat.csv \
         --disable-shim-lock \
         -o "${work_dir}/BOOTAA64.EFI" "boot/grub/grub.cfg=${work_dir}/grub-embed.cfg"
-    # Add GRUB to the list of files used to calculate the required FAT image size.
-    efiboot_files+=("${work_dir}/BOOTAA64.EFI"
-                    "${pacstrap_dir}/boot/vmlinuz-"*
-                    "${pacstrap_dir}/boot/initramfs-"*".img"
-                    "${pacstrap_dir}/boot/Image"
-                    "${pacstrap_dir}/boot/dtbs/rockchip/"*
-                    "${pacstrap_dir}/boot/dtbs/rockchip/overlays/"*)
+    # GRUB reads the boot payload from ISO9660; only its EFI loader goes on FAT.
+    efiboot_files+=("${work_dir}/BOOTAA64.EFI")
 
     efiboot_imgsize="$(du -bcs -- "${efiboot_files[@]}" 2>/dev/null | awk 'END { print $1 }')"
 
@@ -2266,11 +2261,9 @@ _build_iso_base() {
     else
         _make_bootmodes
     fi
-    # if aarch64 then _make_boot_on_iso9660
     if [[ "${arch}" == 'aarch64' ]]; then
         _add_xorrisofs_options_uefi-arm64.grub.esp
-        _make_boot_on_iso9660
-        _make_boot_on_fat
+        _run_once _make_boot_on_iso9660
     fi
     if [[ "${arch}" == 'x86_64' ]]; then
         _add_xorrisofs_options_uefi-x64.grub.esp
