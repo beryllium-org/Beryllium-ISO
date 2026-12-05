@@ -89,10 +89,9 @@ mkinitcpio-archiso
 mkinitcpio-nfs-utils
 
 # =============================
-# DRACUT / PLYMOUTH / SNAPSHOTS
+# DRACUT LIVE BOOT / PLYMOUTH / SNAPSHOTS
 # =============================
-# mkinitcpio* kept for ISO live boot (archiso machinery).
-# Bakery installer swaps the target system to dracut on install.
+# dracut dmsquash-live boots the ISO; Bakery uses dracut for installed systems.
 dracut
 plymouth
 snapper
