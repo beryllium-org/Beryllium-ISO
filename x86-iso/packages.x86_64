@@ -18,6 +18,7 @@ sudo
 polkit
 bluez-utils
 mesa
+spice-vdagent
 libdrm
 bred-skel-default
 uboot-tools
@@ -93,14 +94,11 @@ mint-y-icons
 engrampa
 
 grub
-mkinitcpio-archiso
-mkinitcpio-nfs-utils
 
 # =============================
-# DRACUT / PLYMOUTH / SNAPSHOTS
+# DRACUT LIVE BOOT / PLYMOUTH / SNAPSHOTS
 # =============================
-# mkinitcpio* kept for ISO live boot (archiso machinery).
-# Bakery installer swaps the target system to dracut on install.
+# dracut dmsquash-live boots the ISO; Bakery uses dracut for installed systems.
 dracut
 plymouth
 snapper
@@ -115,9 +113,4 @@ os-prober
 
 amd-ucode
 intel-ucode
-
-# --------------
-# Graphics - AMD
-# --------------
-mesa
 

@@ -438,7 +438,8 @@ _make_boot_on_iso9660() {
         cp -r -- "${pacstrap_dir}/boot/dtbs" "${isofs_dir}/${install_dir}/boot/${arch}/" || true
     fi
 
-    if (( need_external_ucodes )); then
+    # Bakery also copies the standalone AMD and Intel images when installing x86.
+    if (( need_external_ucodes )) || [[ "${arch}" == 'x86_64' ]]; then
         for ucode_image in "${ucodes[@]}"; do
             if [[ -e "${pacstrap_dir}/boot/${ucode_image}" ]]; then
                 install -m 0644 -- "${pacstrap_dir}/boot/${ucode_image}" "${isofs_dir}/${install_dir}/boot/"
