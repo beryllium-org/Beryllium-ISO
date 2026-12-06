@@ -85,8 +85,6 @@ engrampa
 gparted
 
 grub
-mkinitcpio-archiso
-mkinitcpio-nfs-utils
 
 # =============================
 # DRACUT LIVE BOOT / PLYMOUTH / SNAPSHOTS
@@ -120,3 +118,4 @@ vulkan-panfrost
 mesa
 firewall-applet
 firewalld
+spice-vdagent
